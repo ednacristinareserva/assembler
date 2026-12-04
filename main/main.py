@@ -3,10 +3,30 @@ import sys
 
 from parser.parser import Parser
 from code.code import dest, comp, jump
+from symbol_table.symbol_table import SymbolTable
 
 
 def assemble(input_file, output_file):
+    symbol_table = SymbolTable()
+
+    # PRIMEIRA PASSAGEM: registrar os rótulos
     parser = Parser(input_file)
+    rom_address = 0
+
+    while parser.hasMoreInstructions():
+        parser.advance()
+
+        instruction_type = parser.instructionType()
+
+        if instruction_type == "L_INSTRUCTION":
+            symbol_table.addEntry(parser.symbol(), rom_address)
+
+        else:
+            rom_address += 1
+
+    # SEGUNDA PASSAGEM: traduzir as instruções
+    parser = Parser(input_file)
+    variable_address = 16
 
     with open(output_file, "w") as output:
         while parser.hasMoreInstructions():
@@ -15,7 +35,18 @@ def assemble(input_file, output_file):
             instruction_type = parser.instructionType()
 
             if instruction_type == "A_INSTRUCTION":
-                value = int(parser.symbol())
+                symbol = parser.symbol()
+
+                if symbol.isdigit():
+                    value = int(symbol)
+
+                elif symbol_table.contains(symbol):
+                    value = symbol_table.getAddress(symbol)
+
+                else:
+                    value = variable_address
+                    symbol_table.addEntry(symbol, value)
+                    variable_address += 1
 
                 if value < 0 or value > 32767:
                     raise ValueError(
