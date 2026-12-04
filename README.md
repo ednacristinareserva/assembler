@@ -85,7 +85,7 @@ Os testes foram realizados com os programas do Project 06 do Nand2Tetris.
 Os arquivos `.hack` gerados foram comparados com as saídas do Assembler oficial do Nand2Tetris, apresentando resultados idênticos.
 
 | **Etapa** | **Programa** | **Comparação com Assembler oficial** | **CPU Emulator** |
-| --------- | ------------ | ------------------------------------ | ---------------- |
+|---|---|---|---|
 | 1 | Add.asm | Aprovado | Aprovado |
 | 1 | MaxL.asm | Aprovado | — |
 | 1 | RectL.asm | Aprovado | — |
@@ -108,4 +108,3 @@ Os arquivos `.hack` gerados na Etapa 2 (`Max.hack`, `Rect.hack` e `Pong.hack`) f
 ## 7. Vídeo de Apresentação
 
 Link:
-
