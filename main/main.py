@@ -9,7 +9,7 @@ from symbol_table.symbol_table import SymbolTable
 def assemble(input_file, output_file):
     symbol_table = SymbolTable()
 
-    # PRIMEIRA PASSAGEM: registrar os rótulos
+    # PRIMEIRA PASSAGEM: registrar os rotulos
     parser = Parser(input_file)
     rom_address = 0
 
@@ -20,11 +20,10 @@ def assemble(input_file, output_file):
 
         if instruction_type == "L_INSTRUCTION":
             symbol_table.addEntry(parser.symbol(), rom_address)
-
         else:
             rom_address += 1
 
-    # SEGUNDA PASSAGEM: traduzir as instruções
+    # SEGUNDA PASSAGEM: traduzir as instrucoes
     parser = Parser(input_file)
     variable_address = 16
 
@@ -68,12 +67,17 @@ def assemble(input_file, output_file):
 
 
 def main():
-    if len(sys.argv) != 3:
-        print("Uso: python -m main.main arquivo.asm arquivo.hack")
+    if len(sys.argv) != 2:
+        print("Uso: python -m main.main caminho/arquivo.asm")
         return
 
     input_file = sys.argv[1]
-    output_file = sys.argv[2]
+
+    if not input_file.endswith(".asm"):
+        print("Erro: o arquivo de entrada deve ter a extensao .asm")
+        return
+
+    output_file = input_file[:-4] + ".hack"
 
     assemble(input_file, output_file)
 
