@@ -87,9 +87,9 @@ Os arquivos `.hack` gerados foram comparados com as saídas do Assembler oficial
 | **Etapa** | **Programa** | **Comparação com Assembler oficial** | **CPU Emulator** |
 |---|---|---|---|
 | 1 | Add.asm | Aprovado | Aprovado |
-| 1 | MaxL.asm | Aprovado | — |
-| 1 | RectL.asm | Aprovado | — |
-| 1 | PongL.asm | Aprovado | — |
+| 1 | MaxL.asm | Aprovado | Aprovado |
+| 1 | RectL.asm | Aprovado | Aprovado |
+| 1 | PongL.asm | Aprovado | Aprovado |
 | 2 | Max.asm | Aprovado | Aprovado |
 | 2 | Rect.asm | Aprovado | Aprovado |
 | 2 | Pong.asm | Aprovado | Aprovado |
@@ -101,10 +101,14 @@ Os arquivos `.hack` gerados na Etapa 2 (`Max.hack`, `Rect.hack` e `Pong.hack`) f
 **Validação no CPU Emulator:**
 
 - **Add:** resultado 5 armazenado em RAM[0].
-- **Max:** valores 7 e 8 utilizados como entrada, com resultado 8 armazenado em RAM[2].
-- **Rect:** retângulo exibido na tela com RAM[0] configurada para 16.
-- **Pong:** jogo executado e controles pelas setas do teclado funcionando.
+- **Max e MaxL:** o maior dos valores inseridos em RAM[0] e RAM[1] é armazenado em RAM[2].
+- **Rect e RectL:** retângulo exibido na tela com RAM[0] configurada para 16.
+- **Pong e PongL:** jogo executado e controles pelas setas do teclado funcionando.
 
-## 7. Vídeo de Apresentação
+**Resultado final:** 7 de 7 programas aprovados na comparação com o Assembler oficial e na execução no CPU Emulator.
 
-Link: https://drive.google.com/file/d/1Pc7KKs1cm5IrTr32B_ZrpcpFMreydAAM/view?usp=drive_link
+## 🎥 Vídeo de Apresentação
+
+O vídeo apresenta a arquitetura do montador, as duas etapas de implementação e a validação dos programas de teste.
+
+[Assistir ao vídeo de apresentação — Google Drive](https://drive.google.com/drive/folders/13MOsS-Vv80dUl85-YF3DnvVeaB6SUHsk)
