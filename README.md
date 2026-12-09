@@ -107,4 +107,4 @@ Os arquivos `.hack` gerados na Etapa 2 (`Max.hack`, `Rect.hack` e `Pong.hack`) f
 
 ## 7. Vídeo de Apresentação
 
-Link:
+Link: https://drive.google.com/file/d/1Pc7KKs1cm5IrTr32B_ZrpcpFMreydAAM/view?usp=drive_link
